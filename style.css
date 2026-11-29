@@ -55,6 +55,8 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav.site { display: flex; gap: 6px; font-size: 0.95rem; flex-wrap: wrap; }
 nav.site a { color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 999px; }
 nav.site a:hover, nav.site a[aria-current="page"] { background: var(--paper); color: var(--ink); }
+.head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.btn.small { padding: 8px 16px; font-size: 0.92rem; box-shadow: none; }
 
 /* Type */
 h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.5rem, 6.4vw, 4.4rem); line-height: 1.04; letter-spacing: -0.018em; word-spacing: 0.04em; margin: 0 0 22px; text-wrap: balance; }
@@ -247,6 +249,9 @@ main.doc { padding-block: 56px 80px; }
   nav.site a { padding: 6px 9px; }
 }
 @media (max-width: 600px) {
+  /* Keep the sticky header to one row on phones: logo and install button. The links are in the footer. */
+  nav.site { display: none; }
+  header.site .wrap { flex-wrap: nowrap; padding-block: 10px; }
   .compare th, .compare td { padding: 14px 12px; font-size: 0.95rem; }
   .compare th:nth-child(2), .compare td:nth-child(2), .compare th:nth-child(3), .compare td:nth-child(3) { width: 64px; text-align: center; }
   .compare thead th.us span { font-size: 0.9rem; }

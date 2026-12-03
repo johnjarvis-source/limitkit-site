@@ -62,10 +62,10 @@ GUIDES.append(dict(
     slug=s,
     title="How to limit quantity per customer on Shopify",
     nav="Limit quantity per customer",
-    desc="Shopify has no built-in limit on how many one customer can buy. Here are four ways to cap it, per order, per customer or per household, and what each one misses.",
-    summary="Four ways to cap how many one customer can buy, and what each one misses.",
+    desc="Shopify has no built-in limit on how many one customer can buy across orders. Five ways to cap it, per order, per customer or per household, and what each one misses.",
+    summary="Five ways to cap how many one customer can buy, and what each one misses.",
     minutes=6,
-    answer="Shopify has no setting that limits how many of a product one customer can buy across their orders. You can cap a single order in your theme, and B2B buyers can have quantity rules, but a limit that holds for every shopper has to be checked inside Shopify's checkout. That check comes from an app that uses Shopify's cart and checkout validation.",
+    answer="Shopify has no setting that limits how many of a product one customer can buy across their orders. Its add-to-cart limit caps each item per cart, but with one number for the whole store; your theme can cap the quantity box; and B2B buyers can have quantity rules. A limit for one product that holds for every shopper, across orders, has to be checked inside Shopify's checkout, and that check comes from an app that uses Shopify's cart and checkout validation.",
     body=f'''
 <h2>First, decide what you're limiting</h2>
 <ul>
@@ -76,18 +76,22 @@ GUIDES.append(dict(
 </ul>
 <p>For limited releases, most stores want per customer or per household. For everyday stock with a supplier cap, per order is often enough.</p>
 
-<h2>Option 1: a maximum in your theme</h2>
+<h2>Option 1: Shopify's add-to-cart limit</h2>
+<p>Shopify has a built-in <strong>Add-to-cart limit</strong>, in <strong>Settings &gt; Checkout &gt; Advanced preferences</strong>. It caps how many of each variant can go in one cart, and it's on by default with a fairly high recommended number (Shopify suggests around 50 for smaller stores).</p>
+<p><strong>What it misses:</strong> it's one number for every product in your store, so setting it to 1 for a release would also stop someone buying two of anything else. It counts one cart, not a customer's past orders, and it doesn't apply to products that don't track inventory or keep selling when out of stock. It's a guard against huge carts, not "1 per customer".</p>
+
+<h2>Option 2: a maximum in your theme</h2>
 <p>Some themes have a setting for the most a shopper can choose in the quantity box. If yours doesn't, a developer can edit the product template so the quantity input has a <code>max</code> value. It's free, and shoppers see the limit straight away.</p>
 <p><strong>What it misses:</strong> it only works on the pages your theme draws. A cart link such as <code>/cart/41234567:5</code>, a script that adds straight to the cart, and a second order all skip it. It's a hint for honest shoppers, not a rule.</p>
 
-<h2>Option 2: cancel over-limit orders by hand</h2>
+<h2>Option 3: cancel over-limit orders by hand</h2>
 <p>Put the limit on the product page and in your terms of sale, check orders before you ship, and cancel the extras. It costs nothing, and you'll catch repeat buyers you recognise.</p>
 <p><strong>What it misses:</strong> it's slow on a busy launch, it's easy to miss a different email going to the same address, and refunding someone after they've paid is a worse experience than stopping the order at checkout. The stock is also tied up until you cancel.</p>
 
-<h2>Option 3: B2B quantity rules</h2>
+<h2>Option 4: B2B quantity rules</h2>
 <p>If you sell wholesale with Shopify's B2B features, catalogs can set a minimum, maximum and increment for each variant. These apply only to buyers set up as B2B companies, and they cap a single order rather than counting what a buyer has bought before. They don't help with retail customers.</p>
 
-<h2>Option 4: a rule inside checkout</h2>
+<h2>Option 5: a rule inside checkout</h2>
 <p>Shopify lets apps add their own checks to its cart and checkout, using cart and checkout validation (part of Shopify Functions). Every order passes through checkout, however the shopper got there: your theme's buttons, a cart link, Shop Pay, Apple Pay, Google Pay or the Shop app. If the cart breaks the rule, checkout shows a message and won't take payment.</p>
 <p>Apps from the Shopify App Store can do this on every plan. If you'd rather build your own, custom apps that use functions need Shopify Plus.</p>
 <p>A checkout rule can also count past orders, which is what makes "1 per customer" mean one in total rather than one per cart. To do that it has to know who's buying, so per-customer limits ask shoppers to log in. Per-order and per-household limits work for guests.</p>
@@ -121,7 +125,7 @@ GUIDES.append(dict(
 </ul>
 ''',
     faq=[
-        ("Can I limit 1 per customer on Shopify without an app?", "Per order, partly: a theme maximum stops honest shoppers who use your product page. Across orders, no. Shopify doesn't have a built-in per-customer limit for retail customers, so the options are cancelling extra orders by hand or a checkout rule from an app."),
+        ("Can I limit 1 per customer on Shopify without an app?", "Per order, partly: Shopify's add-to-cart limit caps each item per cart, but with one number for the whole store, and a theme maximum only stops shoppers who use your product page. Across orders, no. Shopify doesn't have a built-in per-customer limit for retail customers, so the options are cancelling extra orders by hand or a checkout rule from an app."),
         ("Do customers need an account for a per-customer limit?", "Yes. The store can only count someone's past orders if it knows who they are, so they log in. Per-order and per-household limits work for guests."),
         ("Does a purchase limit stop bots?", "It caps what each order, customer or household can get, whoever is placing the order. It doesn't detect bots. Someone using many accounts and many delivery addresses can still get more than one, so pair limits with checking orders before you ship."),
         ("Does it work with Shop Pay and Apple Pay?", "A rule inside checkout does, because express checkout goes through Shopify's checkout. A limit that only lives in your theme may not."),
@@ -187,7 +191,7 @@ GUIDES.append(dict(
         ("Is it legal to cancel orders over my limit?", "Generally, a store can decline or cancel orders under its own terms of sale, and refund the payment. Put the limit in your terms and on the product page so customers know before they buy. If you're unsure about your country's consumer law, check with a local adviser."),
         ("Can I block a known reseller?", "You can cancel their orders and add a note to their customer record so you spot them next time. A determined reseller can use a new email and address, so household limits and a login requirement do more over time than watching one account."),
         ("Will a limit annoy normal customers?", "Most customers like a fair limit on a limited release, because it gives them a real chance. Say it clearly on the product page and keep the checkout message friendly."),
-        ("Does Shopify have reseller protection built in?", "Shopify has fraud analysis on orders, and bot protection on checkout, but there isn't a built-in per-customer purchase limit for retail stores. Limits come from your theme, by hand, or from an app."),
+        ("Does Shopify have reseller protection built in?", "Shopify has fraud analysis on orders, bot protection on checkout, and a store-wide add-to-cart limit that caps each item per cart. There isn't a built-in per-customer or per-product purchase limit for retail stores. Those come from your theme, by hand, or from an app."),
     ],
 ))
 

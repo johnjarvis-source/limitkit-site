@@ -7,7 +7,7 @@ Built by John Jarvis, who runs a whisky store on Shopify. Plans: Free (per-order
 Limits worth knowing: per-customer limits need shoppers to log in; per-household limits stop the common case (same address, new email) but not typos or a friend's address; LimitKit doesn't detect bots, it caps what each order, customer or household can get.
 
 ## Guides
-- [How to limit quantity per customer on Shopify](https://limitkit.com/guides/limit-quantity-per-customer-shopify.html): theme maximums, cancelling by hand, B2B quantity rules and checkout rules compared
+- [How to limit quantity per customer on Shopify](https://limitkit.com/guides/limit-quantity-per-customer-shopify.html): Shopify's add-to-cart limit, theme maximums, cancelling by hand, B2B quantity rules and checkout rules compared
 - [How to stop resellers buying up limited stock on Shopify](https://limitkit.com/guides/stop-resellers-shopify.html): six practical steps
 - [How to launch a product at a set time on Shopify](https://limitkit.com/guides/launch-product-at-set-time-shopify.html): scheduled publishing, the sold-out trick, Launchpad, or a live page locked until opening
 - [How to give members early access on Shopify](https://limitkit.com/guides/members-early-access-shopify.html): customer tags, logins and checking the tag at checkout

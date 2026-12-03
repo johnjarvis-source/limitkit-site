@@ -1,0 +1,489 @@
+"""Build limitkit.com/guides/*.html from the content below.
+
+Run from the site root:  python _tools/build_guides.py .
+To add a guide: append a dict to GUIDES (slug, title, nav, desc, summary, minutes, answer, body, faq),
+set DATE/DATE_TEXT for new pages only if you also want every page's "Updated" date to change
+(or give the new guide its own "date"), run, check, then add the URL to sitemap.xml and llms.txt.
+This folder starts with an underscore, so GitHub Pages (Jekyll) doesn't publish it.
+"""
+import html
+import json
+import os
+import sys
+
+ROOT = sys.argv[1]
+OUT = os.path.join(ROOT, "guides")
+os.makedirs(OUT, exist_ok=True)
+DATE = "2026-12-03"  # default for guides without their own "date"
+DATE_TEXT = "3 December 2026"
+APP = "https://apps.shopify.com/dropkit"
+
+
+def app(slug, pos):
+    return f"{APP}?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-{slug}-{pos}"
+
+
+def yes(t="Checked"):
+    return f'<span class="mark yes"><span class="lbl">{t}</span></span>'
+
+
+def no(t="Not checked"):
+    return f'<span class="mark no"><span class="lbl">{t}</span></span>'
+
+
+def part(t="Partly"):
+    return f'<span class="mark part"><span class="lbl">{t}</span></span>'
+
+
+def table(head_a, head_b, rows):
+    body = "\n".join(f"<tr><td>{r[0]}</td><td>{r[1]}</td><td class=\"us\">{r[2]}</td></tr>" for r in rows)
+    return f'''<div class="compare-card"><div class="table-scroll"><table class="compare">
+<thead><tr><th scope="col">What happens</th><th scope="col">{head_a}</th><th scope="col" class="us"><span>{head_b}</span></th></tr></thead>
+<tbody>
+{body}
+</tbody></table></div></div>'''
+
+
+def faq(items):
+    return '<div class="faq">\n' + "\n".join(
+        f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "\n</div>"
+
+
+def strip(s):
+    import re
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+GUIDES = []
+
+# ---------------------------------------------------------------- 1
+s = "limit-quantity-per-customer-shopify"
+GUIDES.append(dict(
+    slug=s,
+    title="How to limit quantity per customer on Shopify",
+    nav="Limit quantity per customer",
+    desc="Shopify has no built-in limit on how many one customer can buy. Here are four ways to cap it, per order, per customer or per household, and what each one misses.",
+    summary="Four ways to cap how many one customer can buy, and what each one misses.",
+    minutes=6,
+    answer="Shopify has no setting that limits how many of a product one customer can buy across their orders. You can cap a single order in your theme, and B2B buyers can have quantity rules, but a limit that holds for every shopper has to be checked inside Shopify's checkout. That check comes from an app that uses Shopify's cart and checkout validation.",
+    body=f'''
+<h2>First, decide what you're limiting</h2>
+<ul>
+<li><strong>Per order:</strong> no more than 2 in one cart. The simplest, but a customer can place a second order.</li>
+<li><strong>Per customer:</strong> no more than 1 across all of a customer's orders. The store has to know who's buying, so shoppers log in.</li>
+<li><strong>Per household:</strong> no more than 1 per delivery address, so a new email address doesn't get a second go. Works for guests too.</li>
+<li><strong>Over a period:</strong> 2 a month, say, so regulars can come back later.</li>
+</ul>
+<p>For limited releases, most stores want per customer or per household. For everyday stock with a supplier cap, per order is often enough.</p>
+
+<h2>Option 1: a maximum in your theme</h2>
+<p>Some themes have a setting for the most a shopper can choose in the quantity box. If yours doesn't, a developer can edit the product template so the quantity input has a <code>max</code> value. It's free, and shoppers see the limit straight away.</p>
+<p><strong>What it misses:</strong> it only works on the pages your theme draws. A cart link such as <code>/cart/41234567:5</code>, a script that adds straight to the cart, and a second order all skip it. It's a hint for honest shoppers, not a rule.</p>
+
+<h2>Option 2: cancel over-limit orders by hand</h2>
+<p>Put the limit on the product page and in your terms of sale, check orders before you ship, and cancel the extras. It costs nothing, and you'll catch repeat buyers you recognise.</p>
+<p><strong>What it misses:</strong> it's slow on a busy launch, it's easy to miss a different email going to the same address, and refunding someone after they've paid is a worse experience than stopping the order at checkout. The stock is also tied up until you cancel.</p>
+
+<h2>Option 3: B2B quantity rules</h2>
+<p>If you sell wholesale with Shopify's B2B features, catalogs can set a minimum, maximum and increment for each variant. These apply only to buyers set up as B2B companies, and they cap a single order rather than counting what a buyer has bought before. They don't help with retail customers.</p>
+
+<h2>Option 4: a rule inside checkout</h2>
+<p>Shopify lets apps add their own checks to its cart and checkout, using cart and checkout validation (part of Shopify Functions). Every order passes through checkout, however the shopper got there: your theme's buttons, a cart link, Shop Pay, Apple Pay, Google Pay or the Shop app. If the cart breaks the rule, checkout shows a message and won't take payment.</p>
+<p>Apps from the Shopify App Store can do this on every plan. If you'd rather build your own, custom apps that use functions need Shopify Plus.</p>
+<p>A checkout rule can also count past orders, which is what makes "1 per customer" mean one in total rather than one per cart. To do that it has to know who's buying, so per-customer limits ask shoppers to log in. Per-order and per-household limits work for guests.</p>
+
+{table("Limit in the theme", "Rule in checkout", [
+    ("Shopper uses your product page", yes(), yes()),
+    ("A cart link with the quantity in the address", no(), yes()),
+    ("A script adding straight to the cart", no(), yes()),
+    ("Express checkout: Shop Pay, Apple Pay, Google Pay", no("Not reliably"), yes()),
+    ("A second order from the same customer", no(), yes("Checked, if they log in")),
+    ("The same address with a new email", no(), yes("Checked, with a per-household limit")),
+])}
+
+<h2>Setting a limit with LimitKit</h2>
+<p>I built LimitKit for my own whisky store's limited releases, so it's the tool I know best. It puts the limit in checkout:</p>
+<ol>
+<li>Install LimitKit from the Shopify App Store and open <strong>Limits</strong>.</li>
+<li>Add a limit and pick the products it covers. Several products can share one limit, such as two colourways of the same release.</li>
+<li>Choose how many: per order, per customer across all their orders, per household by delivery address, or a mix.</li>
+<li>Optionally, choose a counting period, such as each calendar month, so customers can buy again later.</li>
+<li>Turn it on. Checkout now refuses carts over the limit, with a message in your own words.</li>
+</ol>
+<p>Per-order limits are on the free plan. Per-customer and per-household limits start on Starter ($19 a month, with a 14-day free trial). Counting periods and shared limits are on Pro. <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../limit-per-customer.html">How LimitKit's limits work</a></p>
+
+<h2>Tips that make any limit work better</h2>
+<ul>
+<li><strong>Say the limit on the product page.</strong> "Limit 1 per customer" before the cart saves arguments later.</li>
+<li><strong>Ask customers to make an account before launch day,</strong> not during it. Per-customer limits need a login, and nobody wants to reset a password while stock is selling.</li>
+<li><strong>Set inventory to what you're really releasing,</strong> with "Continue selling when out of stock" turned off for the variant.</li>
+<li><strong>Test it yourself:</strong> try two in the cart, a cart link, and express checkout on your phone, before you announce the release.</li>
+</ul>
+''',
+    faq=[
+        ("Can I limit 1 per customer on Shopify without an app?", "Per order, partly: a theme maximum stops honest shoppers who use your product page. Across orders, no. Shopify doesn't have a built-in per-customer limit for retail customers, so the options are cancelling extra orders by hand or a checkout rule from an app."),
+        ("Do customers need an account for a per-customer limit?", "Yes. The store can only count someone's past orders if it knows who they are, so they log in. Per-order and per-household limits work for guests."),
+        ("Does a purchase limit stop bots?", "It caps what each order, customer or household can get, whoever is placing the order. It doesn't detect bots. Someone using many accounts and many delivery addresses can still get more than one, so pair limits with checking orders before you ship."),
+        ("Does it work with Shop Pay and Apple Pay?", "A rule inside checkout does, because express checkout goes through Shopify's checkout. A limit that only lives in your theme may not."),
+        ("What about Shopify Plus?", "Plus stores can use the same apps, or build their own validation function in a custom app. B2B quantity rules only apply to B2B buyers."),
+    ],
+))
+
+# ---------------------------------------------------------------- 2
+s = "stop-resellers-shopify"
+GUIDES.append(dict(
+    slug=s,
+    title="How to stop resellers buying up limited stock on Shopify",
+    nav="Stop resellers and bulk buyers",
+    desc="You can't stop every reseller, but you can make sure each person gets a fair share. Six practical steps for Shopify stores selling limited releases.",
+    summary="Six practical steps so each person gets a fair share of a limited release.",
+    minutes=6,
+    answer="You can't stop every reseller, but you can make it hard to take more than a fair share. Put your limit in checkout rather than the theme, count by customer and by household, ask for a login on limited releases, give your real customers first go, and check orders before you ship.",
+    body=f'''
+<h2>How resellers usually get extra stock</h2>
+<ul>
+<li>Placing several orders, one item at a time, so a per-order limit never trips.</li>
+<li>Using cart links or express checkout, which skip anything that only lives in your theme.</li>
+<li>Checking out as a guest with a new email address each time.</li>
+<li>Being first: a script, or simply refreshing at the exact opening time.</li>
+</ul>
+<p>Each step below closes one of those gaps.</p>
+
+<h2>1. Put the limit in checkout, not the theme</h2>
+<p>A maximum on the quantity box only applies on your product page. A rule in Shopify's checkout applies to every order, whichever way it arrived. This is the single biggest change. <a href="limit-quantity-per-customer-shopify.html">How to limit quantity per customer</a> compares the options.</p>
+
+<h2>2. Count across orders and households</h2>
+<p>A per-order limit of 1 still lets someone place five orders. Count what each customer has bought in total, and for releases that matter, count by delivery address too, so a new email address going to the same house doesn't get a second go.</p>
+<p>Be realistic: a household limit stops the common case, not every case. A typo in the address or a friend's address can still get through.</p>
+
+<h2>3. Ask for a login on limited releases</h2>
+<p>A guest checkout is anonymous, so the store can't count it against anyone's past orders. Asking shoppers to log in for limited products ties each order to a person. Tell your customers well before launch day so they can set up an account in advance.</p>
+
+<h2>4. Give your real customers first go</h2>
+<p>Resellers turn up for the drop. Your regulars are already on your list. Two ways to put them first:</p>
+<ul>
+<li><strong>Members early access:</strong> customers with a tag, such as subscribers or loyalty members, can buy an hour or a day before everyone else. See <a href="members-early-access-shopify.html">how to give members early access</a>.</li>
+<li><strong>A waitlist:</strong> people sign up on the product page and hear first when it goes on sale.</li>
+</ul>
+
+<h2>5. Check orders before you ship</h2>
+<p>Write your limit into your terms of sale ("limit 1 per household; we'll cancel orders over the limit"), so cancelling is fair and expected. Then, before you fulfil, look for the same address, name or payment details on several orders, and check Shopify's fraud analysis on anything that looks off. Cancel and refund the extras.</p>
+
+<h2>6. For the most hyped releases, consider a ballot</h2>
+<p>When demand is many times your stock, a first-come, first-served drop rewards whoever is fastest. Some stores run a draw instead: people enter over a few days, you pick winners, and only winners can buy. It's more work, but it takes speed out of it.</p>
+
+<h2>What doesn't work well</h2>
+<ul>
+<li><strong>Hiding the quantity box.</strong> Shoppers who skip your product page never see it.</li>
+<li><strong>Keeping the product hidden until the minute it opens.</strong> It stops browsing, not buying, and you lose the build-up and sign-ups. See <a href="launch-product-at-set-time-shopify.html">how to launch at a set time</a>.</li>
+<li><strong>Promising it "stops bots".</strong> Limits cap what each person can get; they don't detect automated shoppers. Say what your rule actually does.</li>
+</ul>
+
+<div class="aside">
+<p><strong>Doing this with LimitKit.</strong> I built LimitKit for the limited releases at my own whisky store. It checks per-order, per-customer and per-household limits in Shopify's checkout, runs timed drops with members early access and a waitlist, and lists orders over a limit for you to review. There's a free plan. <a href="{app(s, "aside")}">LimitKit on the Shopify App Store</a></p>
+</div>
+''',
+    faq=[
+        ("Is it legal to cancel orders over my limit?", "Generally, a store can decline or cancel orders under its own terms of sale, and refund the payment. Put the limit in your terms and on the product page so customers know before they buy. If you're unsure about your country's consumer law, check with a local adviser."),
+        ("Can I block a known reseller?", "You can cancel their orders and add a note to their customer record so you spot them next time. A determined reseller can use a new email and address, so household limits and a login requirement do more over time than watching one account."),
+        ("Will a limit annoy normal customers?", "Most customers like a fair limit on a limited release, because it gives them a real chance. Say it clearly on the product page and keep the checkout message friendly."),
+        ("Does Shopify have reseller protection built in?", "Shopify has fraud analysis on orders, and bot protection on checkout, but there isn't a built-in per-customer purchase limit for retail stores. Limits come from your theme, by hand, or from an app."),
+    ],
+))
+
+# ---------------------------------------------------------------- 3
+s = "launch-product-at-set-time-shopify"
+GUIDES.append(dict(
+    slug=s,
+    title="How to launch a product at a set time on Shopify",
+    nav="Launch a product at a set time",
+    desc="Schedule a Shopify product to go on sale at an exact time: scheduled publishing, the sold-out trick, Launchpad, or a live page that can't be bought until opening.",
+    summary="Scheduled publishing, the sold-out trick, Launchpad, or a live page locked until opening.",
+    minutes=5,
+    answer="Shopify can schedule a product to publish on your online store at a date and time, which is fine for a quiet release. For a drop people are waiting for, you usually want the product page live beforehand, with the opening time, a countdown and a way to sign up, and buying blocked until the moment. That takes a rule in checkout, from an app.",
+    body=f'''
+<h2>Option 1: schedule publishing (built in)</h2>
+<p>In the product's <strong>Publishing</strong> section you can set a date and time for it to appear on your online store. A few things to know:</p>
+<ul>
+<li>The product must be <strong>Active</strong>. A product still in draft at that time won't publish.</li>
+<li>Times use your store's time zone, set in <strong>Settings &gt; General</strong>. Check it before you pick the time.</li>
+<li>Collections can be scheduled too, so a "New release" collection can appear at the same moment.</li>
+</ul>
+<p><strong>What it misses:</strong> until it publishes, the product page doesn't exist. There's nothing to share on social media, no link for your email, no countdown and no way for people to sign up. Search engines can't find it either.</p>
+
+<h2>Option 2: publish it sold out, then add stock</h2>
+<p>Publish the product with zero stock and "Continue selling when out of stock" turned off. The page is live and shareable; at opening time you add the real stock.</p>
+<p><strong>What it misses:</strong> someone has to add the stock at the exact minute. Until then the page says "Sold out", which reads like people missed it, and any back-in-stock alerts may fire the moment stock appears, before your announcement.</p>
+
+<h2>Option 3: Launchpad (Shopify Plus)</h2>
+<p>Plus stores can use Shopify's Launchpad app to schedule product publishing, along with theme changes and discounts, for a sales event. It's still scheduling when products appear, so the page isn't there to build interest beforehand.</p>
+
+<h2>Option 4: a live page that can't be bought until opening</h2>
+<p>Keep the product published so you can share it, and lock it at checkout until the opening time. The product page shows when it opens, with a countdown, and can collect sign-ups. At opening, it can be bought, with nobody needing to be awake to flip a switch.</p>
+<p>Because the lock is in Shopify's cart and checkout, a cart link or express checkout can't get in early either. You can also give members an earlier opening time and set a purchase limit for the same release.</p>
+
+{table("Scheduled publishing", "Live page, locked at checkout", [
+    ("Product page to share before launch", no("No"), yes("Yes")),
+    ("Countdown and sign-ups before launch", no("No"), yes("Yes")),
+    ("Buying blocked until the opening time", yes("Yes"), yes("Yes")),
+    ("Members can buy first", no("No"), yes("Yes")),
+    ("Purchase limit for the release", no("No"), yes("Yes")),
+    ("Cost", "Free, built in", "An app"),
+])}
+
+<h2>Running a timed drop with LimitKit</h2>
+<p>I built LimitKit to run the releases at my own whisky store. To set up a drop:</p>
+<ol>
+<li>Install LimitKit and add a drop. Pick the products and the opening time, in your store's time zone.</li>
+<li>Optionally add a members time before it, for customers with a tag you choose, and a limit per customer.</li>
+<li>Add LimitKit's block to your product page in the theme editor. It shows the opening time in the shopper's own time zone, a countdown, and a waitlist sign-up if you turn it on.</li>
+</ol>
+<p>The free plan covers up to 2 active drops. Members early access and the waitlist start on Starter. <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../product-drops.html">How LimitKit's drops work</a></p>
+
+<h2>Before any timed launch</h2>
+<ul>
+<li>Double-check the store's time zone, and write the time with its zone in your announcements.</li>
+<li>Set inventory to what you're releasing, and turn off "Continue selling when out of stock".</li>
+<li>Test it on a cheap test product first: before the time, at the time, and with express checkout on your phone.</li>
+<li>Have the sold-out message and "what's next" ready. See the <a href="limited-release-checklist-shopify.html">limited release checklist</a>.</li>
+</ul>
+''',
+    faq=[
+        ("Can I schedule a product to go live on Shopify?", "Yes. Set a publishing date and time in the product's Publishing section. The product must be Active, and the time uses your store's time zone."),
+        ("Can people buy a product before its scheduled publishing time?", "A product that isn't published to your online store can't be bought there. The trade-off is that the page doesn't exist until then, so there's nothing to share or sign up to."),
+        ("How do I show a countdown on a Shopify product page?", "Some themes have a countdown section, and apps can add one as a theme block. A countdown on its own doesn't stop buying, so pair it with scheduled publishing or a checkout lock."),
+        ("What time zone does Shopify use for scheduled products?", "Your store's time zone, from Settings > General. Shoppers in other time zones will see whatever time you write, so include the zone in announcements."),
+    ],
+))
+
+# ---------------------------------------------------------------- 4
+s = "members-early-access-shopify"
+GUIDES.append(dict(
+    slug=s,
+    title="How to give members early access on Shopify",
+    nav="Members early access",
+    desc="Let loyalty members, subscribers or VIPs buy a release before everyone else on Shopify: tag them, have them log in, and check the tag at checkout.",
+    summary="Tag your members, have them log in, and check the tag at checkout.",
+    minutes=5,
+    answer="Tag your members' customer accounts, have them log in, and check the tag in checkout during the early window. Hiding a product or sending a secret link isn't access control: anyone with the link, or a cart link, can still buy.",
+    body=f'''
+<h2>Step 1: decide who counts as a member</h2>
+<p>On Shopify, the practical way to mark members is a <strong>customer tag</strong>, such as <code>vip</code> or <code>club</code>. Tags can come from:</p>
+<ul>
+<li>A subscription or membership app that tags subscribers.</li>
+<li>A loyalty program that tags customers at a tier.</li>
+<li>Shopify Flow, which can add a tag when something happens, such as a customer's total spend passing an amount.</li>
+<li>You, by hand or by importing a customer CSV.</li>
+</ul>
+<p>Members need a customer account and must be logged in, because a guest checkout can't be matched to a tag.</p>
+
+<h2>Step 2: decide what early access means</h2>
+<ul>
+<li><strong>Members first:</strong> members can buy from, say, 9:00 am, everyone else from 10:00 am. The most common setup.</li>
+<li><strong>Members only:</strong> only tagged customers can ever buy it. Good for club bottlings and member editions.</li>
+<li><strong>Members first, with a limit:</strong> early access plus 1 per member, so the first hour doesn't empty the shelf.</li>
+</ul>
+
+<h2>Ways stores try to do it, and what they miss</h2>
+<h3>A secret link</h3>
+<p>Leave the product out of your collections and search, and email the link to members. Easy, but links get shared, and anyone with it can buy.</p>
+<h3>A members-only discount code</h3>
+<p>It gives members a better price, not earlier access. Everyone else can still buy at full price.</p>
+<h3>Hiding the product in the theme</h3>
+<p>A developer can show a product page only to logged-in customers with a tag, using the theme's Liquid. Non-members don't see it, but a cart link or a script can still add it to the cart, because the theme isn't involved.</p>
+<h3>B2B catalogs</h3>
+<p>Shopify's B2B features can limit which products a company buyer sees. They're built for wholesale accounts, not consumer members.</p>
+
+<h2>The reliable way: check the tag at checkout</h2>
+<p>A rule inside Shopify's checkout can look at the logged-in customer's tags and refuse the order if they aren't a member yet. It holds whichever way the order arrives: your theme, a cart link, express checkout or the Shop app. At the public time, the rule steps aside for everyone.</p>
+
+<h2>Members early access with LimitKit</h2>
+<p>I built LimitKit for the member releases at my own whisky store. You tell it which customer tags count as members, then give a drop a members time and an everyone time, or make it members only. Non-members see when it opens to them, and guests are asked to log in at checkout.</p>
+<p>Members early access starts on Starter ($19 a month, with a 14-day free trial), with one set of member tags. On Pro each release can have its own tags. <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../members-early-access.html">How LimitKit's early access works</a></p>
+
+<h2>Tips</h2>
+<ul>
+<li>Email members the exact time, with the time zone, and remind them to log in before it starts.</li>
+<li>Test with two accounts, one tagged and one not, before you announce.</li>
+<li>Give the early window long enough for members in other time zones: an hour is common, a day is generous.</li>
+<li>Tell non-members how to join. Early access is one of the best reasons to sign up.</li>
+</ul>
+''',
+    faq=[
+        ("Can Shopify restrict products to certain customers?", "Not for retail customers out of the box. A theme can hide pages from customers without a tag, and B2B catalogs can limit what company buyers see. To stop non-members actually buying, the check needs to be in checkout, which an app can add."),
+        ("Do members need to log in?", "Yes. A customer can only be matched to their tag once they're logged in. Guests can't be recognised as members."),
+        ("Where do customer tags come from?", "From membership, subscription or loyalty apps, from Shopify Flow, or added by hand or by CSV import in Shopify's customer list."),
+        ("Can I give early access to newsletter subscribers?", "Yes, if they have customer accounts with a tag. Shopify can tag customers who sign up through some forms, or you can tag your subscriber list by import or with Flow."),
+    ],
+))
+
+# ---------------------------------------------------------------- 5
+s = "limited-release-checklist-shopify"
+GUIDES.append(dict(
+    slug=s,
+    title="Limited release checklist for Shopify stores",
+    nav="Limited release checklist",
+    desc="A practical checklist for a limited product release on Shopify: two weeks out, the day before, opening time and after, so launch day goes smoothly.",
+    summary="What to check two weeks out, the day before, at opening and after.",
+    minutes=5,
+    answer="Two weeks out, set the product, stock, limit and opening time, and tell people. The day before, test the whole thing on your phone. At opening, watch orders and don't edit the product. Afterwards, check orders against your limit before you ship, and tell the people who missed out what's next.",
+    body=f'''
+<h2>Two weeks before</h2>
+<ul class="checks">
+<li><strong>Product ready:</strong> photos, description, price, weight and SKU. Set it to Active.</li>
+<li><strong>Stock:</strong> inventory set to what you're releasing, tracked, with "Continue selling when out of stock" turned off on every variant.</li>
+<li><strong>Opening time:</strong> chosen in your store's time zone (check <strong>Settings &gt; General</strong>). Pick a time your customers are awake, not just you.</li>
+<li><strong>Limit:</strong> decide per order, per customer or per household, and put it on the product page: "Limit 1 per customer." See <a href="limit-quantity-per-customer-shopify.html">how to limit quantity per customer</a>.</li>
+<li><strong>Members:</strong> if members get first go, make sure they're tagged and know when. See <a href="members-early-access-shopify.html">members early access</a>.</li>
+<li><strong>Terms:</strong> add a line to your terms of sale about limits and cancelling orders over them.</li>
+<li><strong>Tell people:</strong> the time with its zone, the limit, and whether they need an account. Share the product page if it's live, and collect sign-ups.</li>
+</ul>
+
+<h2>The day before</h2>
+<ul class="checks">
+<li><strong>Test the lock:</strong> before opening, try to buy from the product page, from a cart link and with express checkout on your phone. All three should be refused.</li>
+<li><strong>Test the limit:</strong> try one more than the limit, and a second order from the same account.</li>
+<li><strong>Test a real order</strong> on a cheap test product with the same settings, using Shopify Payments test mode or a 100% discount code, then cancel it.</li>
+<li><strong>Shipping and tax:</strong> check rates for the product's weight and the countries you ship to.</li>
+<li><strong>Logins:</strong> remind customers to log in, or reset their password, before opening, not during it.</li>
+<li><strong>Sold-out plan:</strong> write the "sold out, here's what's next" message and email now, while it's calm.</li>
+</ul>
+
+<h2>At opening</h2>
+<ul class="checks">
+<li><strong>Don't edit the product</strong> during the rush. Changing variants or prices mid-launch confuses carts that are already open.</li>
+<li><strong>Watch orders</strong> and stock in Shopify admin. Note anything odd rather than fixing it live.</li>
+<li><strong>Answer questions</strong> on email and social with one prepared reply: the time, the limit, the login.</li>
+<li><strong>When it sells out,</strong> post the sold-out message, and point people to the waitlist or next release.</li>
+</ul>
+
+<h2>After the release</h2>
+<ul class="checks">
+<li><strong>Check orders before you ship:</strong> the same address, name or payment details on several orders. Cancel and refund anything over your limit, under your terms.</li>
+<li><strong>Look at the numbers:</strong> how fast it sold, how many people signed up versus bought, and how many orders you cancelled.</li>
+<li><strong>Thank buyers,</strong> and tell everyone who missed out when the next release is.</li>
+<li><strong>Write down what you'd change</strong> while you remember it.</li>
+</ul>
+
+<div class="aside">
+<p><strong>Doing this with LimitKit.</strong> I built LimitKit to run the releases at my own whisky store. It locks products until opening time at checkout, shows the time and a countdown on the product page, gives members first go, enforces per-customer and per-household limits, collects a waitlist, and shows units, revenue and sell-through for each drop. There's a free plan. <a href="{app(s, "aside")}">LimitKit on the Shopify App Store</a></p>
+</div>
+''',
+    faq=[
+        ("How far ahead should I announce a limited release?", "One to two weeks is common: long enough for people to plan and make an account, short enough to keep interest. Remind them the day before and an hour before."),
+        ("Should I turn off 'Continue selling when out of stock'?", "Yes, for a limited release. If it's on, Shopify keeps taking orders after stock reaches zero, and you'll oversell."),
+        ("How do I test a release without real money?", "Use Shopify Payments test mode, or a 100% discount code on a cheap test product with the same settings, then cancel the test order."),
+        ("What time should a release open?", "When your customers are awake and free, usually a weekday morning or evening in their time zone. If customers are spread across time zones, members early access gives some of them a fairer window."),
+    ],
+))
+
+
+# ---------------------------------------------------------------- page shell
+
+def head(title, desc, canonical, campaign, ld):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(title)} · LimitKit</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261203">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<div class="announce" role="note"><div class="wrap"><strong>Founding stores: LimitKit free for 6 months, then 50% off for as long as you stay subscribed.</strong> <span>Only the first 20 stores.</span> <a href="{APP}?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign={campaign}-announce">Install to claim it</a></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="30" height="30">LimitKit</a>
+  <div class="head-right"><nav class="site" aria-label="Main"><a href="../#checkout">Why checkout</a><a href="../#features">Features</a><a href="../#plans">Plans</a><a href="./" aria-current="page">Guides</a><a href="../support.html">Support</a></nav><a class="btn primary small" href="{APP}?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign={campaign}-header">Install free</a></div>
+</div></header>
+'''
+
+
+FOOTER = '''
+<footer class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">LimitKit</a>
+  <nav class="guides" aria-label="Guides"><a href="./">Guides</a><a href="../limit-per-customer.html">Limit per customer</a><a href="../product-drops.html">Product drops</a><a href="../members-early-access.html">Members early access</a></nav>
+  <span>© 2026 LimitKit · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a></span>
+</div></footer>
+</body>
+</html>
+'''
+
+AUTHOR = {"@type": "Person", "name": "John Jarvis", "url": "https://limitkit.com/"}
+PUBLISHER = {"@type": "Organization", "name": "LimitKit", "url": "https://limitkit.com/", "logo": "https://limitkit.com/mark.svg"}
+
+from datetime import date as _d
+for g in GUIDES:
+    g_date = g.get("date", DATE)
+    g_text = _d.fromisoformat(g_date).strftime("%-d %B %Y") if os.name != "nt" else _d.fromisoformat(g_date).strftime("%#d %B %Y")
+    url = f"https://limitkit.com/guides/{g['slug']}.html"
+    ld = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
+         "author": AUTHOR, "publisher": PUBLISHER, "datePublished": g_date, "dateModified": g_date,
+         "mainEntityOfPage": url},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in g["faq"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://limitkit.com/guides/"},
+            {"@type": "ListItem", "position": 2, "name": g["title"], "item": url}]},
+    ]
+    others = [o for o in GUIDES if o is not g]
+    related = "\n".join(f'<li><a href="{o["slug"]}.html"><h3>{o["title"]}</h3><p>{o["summary"]}</p></a></li>' for o in others)
+    page = head(g["title"], g["desc"], url, f"guide-{g['slug']}", ld) + f'''
+<main class="doc"><div class="wrap">
+<article class="article">
+  <p class="crumbs"><a href="./">&larr; All guides</a></p>
+  <h1>{g["title"]}</h1>
+  <p class="byline">By John Jarvis · Updated {g_text} · {g["minutes"]} minute read</p>
+  <div class="answer"><strong>Short answer</strong><p>{g["answer"]}</p></div>
+{g["body"]}
+  <h2>Questions</h2>
+{faq(g["faq"])}
+  <p class="author">Written by John Jarvis. I run a whisky store on Shopify and built LimitKit, a Shopify app for purchase limits and product drops, so I'm not neutral, but I've tried to be fair about the free options. Questions or corrections: <a href="mailto:support@limitkit.com">support@limitkit.com</a></p>
+</article>
+
+<section class="related" aria-labelledby="more">
+  <h2 id="more">More guides</h2>
+  <ul class="guide-list">
+{related}
+  </ul>
+</section>
+</div></main>
+''' + FOOTER
+    with open(os.path.join(OUT, g["slug"] + ".html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+
+# ---------------------------------------------------------------- index
+url = "https://limitkit.com/guides/"
+title = "Guides to purchase limits and product drops on Shopify"
+desc = "Plain-English guides for Shopify stores selling limited releases: purchase limits per customer, stopping resellers, timed launches, members early access and a release-day checklist."
+ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": url,
+      "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"https://limitkit.com/guides/{g['slug']}.html"} for g in GUIDES]}
+items = "\n".join(f'<li><a href="{g["slug"]}.html"><h3>{g["title"]}</h3><p>{g["summary"]}</p></a></li>' for g in GUIDES)
+page = head(title, desc, url, "guides-index", ld) + f'''
+<main class="doc"><div class="wrap">
+  <h1>Guides</h1>
+  <p class="lede">Plain-English guides for Shopify stores selling limited releases. Each one covers the free and built-in options first, and says what they miss.</p>
+  <ul class="guide-list">
+{items}
+  </ul>
+  <p class="author">Written by John Jarvis, who runs a whisky store on Shopify and built LimitKit. Something wrong or missing? <a href="mailto:support@limitkit.com">support@limitkit.com</a></p>
+</div></main>
+''' + FOOTER
+with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(page)
+
+print("wrote", len(GUIDES) + 1, "pages")
+for g in GUIDES:
+    print(g["slug"], len(g["title"]), len(g["desc"]))

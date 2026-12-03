@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to limit quantity per customer on Shopify · LimitKit</title>
+<meta name="description" content="Shopify has no built-in limit on how many one customer can buy. Here are four ways to cap it, per order, per customer or per household, and what each one misses.">
+<link rel="canonical" href="https://limitkit.com/guides/limit-quantity-per-customer-shopify.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to limit quantity per customer on Shopify">
+<meta property="og:description" content="Shopify has no built-in limit on how many one customer can buy. Here are four ways to cap it, per order, per customer or per household, and what each one misses.">
+<meta property="og:url" content="https://limitkit.com/guides/limit-quantity-per-customer-shopify.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261203">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to limit quantity per customer on Shopify", "description": "Shopify has no built-in limit on how many one customer can buy. Here are four ways to cap it, per order, per customer or per household, and what each one misses.", "author": {"@type": "Person", "name": "John Jarvis", "url": "https://limitkit.com/"}, "publisher": {"@type": "Organization", "name": "LimitKit", "url": "https://limitkit.com/", "logo": "https://limitkit.com/mark.svg"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://limitkit.com/guides/limit-quantity-per-customer-shopify.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I limit 1 per customer on Shopify without an app?", "acceptedAnswer": {"@type": "Answer", "text": "Per order, partly: a theme maximum stops honest shoppers who use your product page. Across orders, no. Shopify doesn't have a built-in per-customer limit for retail customers, so the options are cancelling extra orders by hand or a checkout rule from an app."}}, {"@type": "Question", "name": "Do customers need an account for a per-customer limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The store can only count someone's past orders if it knows who they are, so they log in. Per-order and per-household limits work for guests."}}, {"@type": "Question", "name": "Does a purchase limit stop bots?", "acceptedAnswer": {"@type": "Answer", "text": "It caps what each order, customer or household can get, whoever is placing the order. It doesn't detect bots. Someone using many accounts and many delivery addresses can still get more than one, so pair limits with checking orders before you ship."}}, {"@type": "Question", "name": "Does it work with Shop Pay and Apple Pay?", "acceptedAnswer": {"@type": "Answer", "text": "A rule inside checkout does, because express checkout goes through Shopify's checkout. A limit that only lives in your theme may not."}}, {"@type": "Question", "name": "What about Shopify Plus?", "acceptedAnswer": {"@type": "Answer", "text": "Plus stores can use the same apps, or build their own validation function in a custom app. B2B quantity rules only apply to B2B buyers."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://limitkit.com/guides/"}, {"@type": "ListItem", "position": 2, "name": "How to limit quantity per customer on Shopify", "item": "https://limitkit.com/guides/limit-quantity-per-customer-shopify.html"}]}]</script>
+</head>
+<body>
+<div class="announce" role="note"><div class="wrap"><strong>Founding stores: LimitKit free for 6 months, then 50% off for as long as you stay subscribed.</strong> <span>Only the first 20 stores.</span> <a href="https://apps.shopify.com/dropkit?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-limit-quantity-per-customer-shopify-announce">Install to claim it</a></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="30" height="30">LimitKit</a>
+  <div class="head-right"><nav class="site" aria-label="Main"><a href="../#checkout">Why checkout</a><a href="../#features">Features</a><a href="../#plans">Plans</a><a href="./" aria-current="page">Guides</a><a href="../support.html">Support</a></nav><a class="btn primary small" href="https://apps.shopify.com/dropkit?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-limit-quantity-per-customer-shopify-header">Install free</a></div>
+</div></header>
+
+<main class="doc"><div class="wrap">
+<article class="article">
+  <p class="crumbs"><a href="./">&larr; All guides</a></p>
+  <h1>How to limit quantity per customer on Shopify</h1>
+  <p class="byline">By John Jarvis · Updated 3 December 2026 · 6 minute read</p>
+  <div class="answer"><strong>Short answer</strong><p>Shopify has no setting that limits how many of a product one customer can buy across their orders. You can cap a single order in your theme, and B2B buyers can have quantity rules, but a limit that holds for every shopper has to be checked inside Shopify's checkout. That check comes from an app that uses Shopify's cart and checkout validation.</p></div>
+
+<h2>First, decide what you're limiting</h2>
+<ul>
+<li><strong>Per order:</strong> no more than 2 in one cart. The simplest, but a customer can place a second order.</li>
+<li><strong>Per customer:</strong> no more than 1 across all of a customer's orders. The store has to know who's buying, so shoppers log in.</li>
+<li><strong>Per household:</strong> no more than 1 per delivery address, so a new email address doesn't get a second go. Works for guests too.</li>
+<li><strong>Over a period:</strong> 2 a month, say, so regulars can come back later.</li>
+</ul>
+<p>For limited releases, most stores want per customer or per household. For everyday stock with a supplier cap, per order is often enough.</p>
+
+<h2>Option 1: a maximum in your theme</h2>
+<p>Some themes have a setting for the most a shopper can choose in the quantity box. If yours doesn't, a developer can edit the product template so the quantity input has a <code>max</code> value. It's free, and shoppers see the limit straight away.</p>
+<p><strong>What it misses:</strong> it only works on the pages your theme draws. A cart link such as <code>/cart/41234567:5</code>, a script that adds straight to the cart, and a second order all skip it. It's a hint for honest shoppers, not a rule.</p>
+
+<h2>Option 2: cancel over-limit orders by hand</h2>
+<p>Put the limit on the product page and in your terms of sale, check orders before you ship, and cancel the extras. It costs nothing, and you'll catch repeat buyers you recognise.</p>
+<p><strong>What it misses:</strong> it's slow on a busy launch, it's easy to miss a different email going to the same address, and refunding someone after they've paid is a worse experience than stopping the order at checkout. The stock is also tied up until you cancel.</p>
+
+<h2>Option 3: B2B quantity rules</h2>
+<p>If you sell wholesale with Shopify's B2B features, catalogs can set a minimum, maximum and increment for each variant. These apply only to buyers set up as B2B companies, and they cap a single order rather than counting what a buyer has bought before. They don't help with retail customers.</p>
+
+<h2>Option 4: a rule inside checkout</h2>
+<p>Shopify lets apps add their own checks to its cart and checkout, using cart and checkout validation (part of Shopify Functions). Every order passes through checkout, however the shopper got there: your theme's buttons, a cart link, Shop Pay, Apple Pay, Google Pay or the Shop app. If the cart breaks the rule, checkout shows a message and won't take payment.</p>
+<p>Apps from the Shopify App Store can do this on every plan. If you'd rather build your own, custom apps that use functions need Shopify Plus.</p>
+<p>A checkout rule can also count past orders, which is what makes "1 per customer" mean one in total rather than one per cart. To do that it has to know who's buying, so per-customer limits ask shoppers to log in. Per-order and per-household limits work for guests.</p>
+
+<div class="compare-card"><div class="table-scroll"><table class="compare">
+<thead><tr><th scope="col">What happens</th><th scope="col">Limit in the theme</th><th scope="col" class="us"><span>Rule in checkout</span></th></tr></thead>
+<tbody>
+<tr><td>Shopper uses your product page</td><td><span class="mark yes"><span class="lbl">Checked</span></span></td><td class="us"><span class="mark yes"><span class="lbl">Checked</span></span></td></tr>
+<tr><td>A cart link with the quantity in the address</td><td><span class="mark no"><span class="lbl">Not checked</span></span></td><td class="us"><span class="mark yes"><span class="lbl">Checked</span></span></td></tr>
+<tr><td>A script adding straight to the cart</td><td><span class="mark no"><span class="lbl">Not checked</span></span></td><td class="us"><span class="mark yes"><span class="lbl">Checked</span></span></td></tr>
+<tr><td>Express checkout: Shop Pay, Apple Pay, Google Pay</td><td><span class="mark no"><span class="lbl">Not reliably</span></span></td><td class="us"><span class="mark yes"><span class="lbl">Checked</span></span></td></tr>
+<tr><td>A second order from the same customer</td><td><span class="mark no"><span class="lbl">Not checked</span></span></td><td class="us"><span class="mark yes"><span class="lbl">Checked, if they log in</span></span></td></tr>
+<tr><td>The same address with a new email</td><td><span class="mark no"><span class="lbl">Not checked</span></span></td><td class="us"><span class="mark yes"><span class="lbl">Checked, with a per-household limit</span></span></td></tr>
+</tbody></table></div></div>
+
+<h2>Setting a limit with LimitKit</h2>
+<p>I built LimitKit for my own whisky store's limited releases, so it's the tool I know best. It puts the limit in checkout:</p>
+<ol>
+<li>Install LimitKit from the Shopify App Store and open <strong>Limits</strong>.</li>
+<li>Add a limit and pick the products it covers. Several products can share one limit, such as two colourways of the same release.</li>
+<li>Choose how many: per order, per customer across all their orders, per household by delivery address, or a mix.</li>
+<li>Optionally, choose a counting period, such as each calendar month, so customers can buy again later.</li>
+<li>Turn it on. Checkout now refuses carts over the limit, with a message in your own words.</li>
+</ol>
+<p>Per-order limits are on the free plan. Per-customer and per-household limits start on Starter ($19 a month, with a 14-day free trial). Counting periods and shared limits are on Pro. <a href="https://apps.shopify.com/dropkit?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-limit-quantity-per-customer-shopify-body">LimitKit on the Shopify App Store</a> · <a href="../limit-per-customer.html">How LimitKit's limits work</a></p>
+
+<h2>Tips that make any limit work better</h2>
+<ul>
+<li><strong>Say the limit on the product page.</strong> "Limit 1 per customer" before the cart saves arguments later.</li>
+<li><strong>Ask customers to make an account before launch day,</strong> not during it. Per-customer limits need a login, and nobody wants to reset a password while stock is selling.</li>
+<li><strong>Set inventory to what you're really releasing,</strong> with "Continue selling when out of stock" turned off for the variant.</li>
+<li><strong>Test it yourself:</strong> try two in the cart, a cart link, and express checkout on your phone, before you announce the release.</li>
+</ul>
+
+  <h2>Questions</h2>
+<div class="faq">
+<details><summary>Can I limit 1 per customer on Shopify without an app?</summary><p>Per order, partly: a theme maximum stops honest shoppers who use your product page. Across orders, no. Shopify doesn't have a built-in per-customer limit for retail customers, so the options are cancelling extra orders by hand or a checkout rule from an app.</p></details>
+<details><summary>Do customers need an account for a per-customer limit?</summary><p>Yes. The store can only count someone's past orders if it knows who they are, so they log in. Per-order and per-household limits work for guests.</p></details>
+<details><summary>Does a purchase limit stop bots?</summary><p>It caps what each order, customer or household can get, whoever is placing the order. It doesn't detect bots. Someone using many accounts and many delivery addresses can still get more than one, so pair limits with checking orders before you ship.</p></details>
+<details><summary>Does it work with Shop Pay and Apple Pay?</summary><p>A rule inside checkout does, because express checkout goes through Shopify's checkout. A limit that only lives in your theme may not.</p></details>
+<details><summary>What about Shopify Plus?</summary><p>Plus stores can use the same apps, or build their own validation function in a custom app. B2B quantity rules only apply to B2B buyers.</p></details>
+</div>
+  <p class="author">Written by John Jarvis. I run a whisky store on Shopify and built LimitKit, a Shopify app for purchase limits and product drops, so I'm not neutral, but I've tried to be fair about the free options. Questions or corrections: <a href="mailto:support@limitkit.com">support@limitkit.com</a></p>
+</article>
+
+<section class="related" aria-labelledby="more">
+  <h2 id="more">More guides</h2>
+  <ul class="guide-list">
+<li><a href="stop-resellers-shopify.html"><h3>How to stop resellers buying up limited stock on Shopify</h3><p>Six practical steps so each person gets a fair share of a limited release.</p></a></li>
+<li><a href="launch-product-at-set-time-shopify.html"><h3>How to launch a product at a set time on Shopify</h3><p>Scheduled publishing, the sold-out trick, Launchpad, or a live page locked until opening.</p></a></li>
+<li><a href="members-early-access-shopify.html"><h3>How to give members early access on Shopify</h3><p>Tag your members, have them log in, and check the tag at checkout.</p></a></li>
+<li><a href="limited-release-checklist-shopify.html"><h3>Limited release checklist for Shopify stores</h3><p>What to check two weeks out, the day before, at opening and after.</p></a></li>
+  </ul>
+</section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">LimitKit</a>
+  <nav class="guides" aria-label="Guides"><a href="./">Guides</a><a href="../limit-per-customer.html">Limit per customer</a><a href="../product-drops.html">Product drops</a><a href="../members-early-access.html">Members early access</a></nav>
+  <span>© 2026 LimitKit · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to give members early access on Shopify · LimitKit</title>
+<meta name="description" content="Let loyalty members, subscribers or VIPs buy a release before everyone else on Shopify: tag them, have them log in, and check the tag at checkout.">
+<link rel="canonical" href="https://limitkit.com/guides/members-early-access-shopify.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to give members early access on Shopify">
+<meta property="og:description" content="Let loyalty members, subscribers or VIPs buy a release before everyone else on Shopify: tag them, have them log in, and check the tag at checkout.">
+<meta property="og:url" content="https://limitkit.com/guides/members-early-access-shopify.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261203">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to give members early access on Shopify", "description": "Let loyalty members, subscribers or VIPs buy a release before everyone else on Shopify: tag them, have them log in, and check the tag at checkout.", "author": {"@type": "Person", "name": "John Jarvis", "url": "https://limitkit.com/"}, "publisher": {"@type": "Organization", "name": "LimitKit", "url": "https://limitkit.com/", "logo": "https://limitkit.com/mark.svg"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://limitkit.com/guides/members-early-access-shopify.html"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Shopify restrict products to certain customers?", "acceptedAnswer": {"@type": "Answer", "text": "Not for retail customers out of the box. A theme can hide pages from customers without a tag, and B2B catalogs can limit what company buyers see. To stop non-members actually buying, the check needs to be in checkout, which an app can add."}}, {"@type": "Question", "name": "Do members need to log in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A customer can only be matched to their tag once they're logged in. Guests can't be recognised as members."}}, {"@type": "Question", "name": "Where do customer tags come from?", "acceptedAnswer": {"@type": "Answer", "text": "From membership, subscription or loyalty apps, from Shopify Flow, or added by hand or by CSV import in Shopify's customer list."}}, {"@type": "Question", "name": "Can I give early access to newsletter subscribers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if they have customer accounts with a tag. Shopify can tag customers who sign up through some forms, or you can tag your subscriber list by import or with Flow."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://limitkit.com/guides/"}, {"@type": "ListItem", "position": 2, "name": "How to give members early access on Shopify", "item": "https://limitkit.com/guides/members-early-access-shopify.html"}]}]</script>
+</head>
+<body>
+<div class="announce" role="note"><div class="wrap"><strong>Founding stores: LimitKit free for 6 months, then 50% off for as long as you stay subscribed.</strong> <span>Only the first 20 stores.</span> <a href="https://apps.shopify.com/dropkit?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-members-early-access-shopify-announce">Install to claim it</a></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="30" height="30">LimitKit</a>
+  <div class="head-right"><nav class="site" aria-label="Main"><a href="../#checkout">Why checkout</a><a href="../#features">Features</a><a href="../#plans">Plans</a><a href="./" aria-current="page">Guides</a><a href="../support.html">Support</a></nav><a class="btn primary small" href="https://apps.shopify.com/dropkit?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-members-early-access-shopify-header">Install free</a></div>
+</div></header>
+
+<main class="doc"><div class="wrap">
+<article class="article">
+  <p class="crumbs"><a href="./">&larr; All guides</a></p>
+  <h1>How to give members early access on Shopify</h1>
+  <p class="byline">By John Jarvis · Updated 3 December 2026 · 5 minute read</p>
+  <div class="answer"><strong>Short answer</strong><p>Tag your members' customer accounts, have them log in, and check the tag in checkout during the early window. Hiding a product or sending a secret link isn't access control: anyone with the link, or a cart link, can still buy.</p></div>
+
+<h2>Step 1: decide who counts as a member</h2>
+<p>On Shopify, the practical way to mark members is a <strong>customer tag</strong>, such as <code>vip</code> or <code>club</code>. Tags can come from:</p>
+<ul>
+<li>A subscription or membership app that tags subscribers.</li>
+<li>A loyalty program that tags customers at a tier.</li>
+<li>Shopify Flow, which can add a tag when something happens, such as a customer's total spend passing an amount.</li>
+<li>You, by hand or by importing a customer CSV.</li>
+</ul>
+<p>Members need a customer account and must be logged in, because a guest checkout can't be matched to a tag.</p>
+
+<h2>Step 2: decide what early access means</h2>
+<ul>
+<li><strong>Members first:</strong> members can buy from, say, 9:00 am, everyone else from 10:00 am. The most common setup.</li>
+<li><strong>Members only:</strong> only tagged customers can ever buy it. Good for club bottlings and member editions.</li>
+<li><strong>Members first, with a limit:</strong> early access plus 1 per member, so the first hour doesn't empty the shelf.</li>
+</ul>
+
+<h2>Ways stores try to do it, and what they miss</h2>
+<h3>A secret link</h3>
+<p>Leave the product out of your collections and search, and email the link to members. Easy, but links get shared, and anyone with it can buy.</p>
+<h3>A members-only discount code</h3>
+<p>It gives members a better price, not earlier access. Everyone else can still buy at full price.</p>
+<h3>Hiding the product in the theme</h3>
+<p>A developer can show a product page only to logged-in customers with a tag, using the theme's Liquid. Non-members don't see it, but a cart link or a script can still add it to the cart, because the theme isn't involved.</p>
+<h3>B2B catalogs</h3>
+<p>Shopify's B2B features can limit which products a company buyer sees. They're built for wholesale accounts, not consumer members.</p>
+
+<h2>The reliable way: check the tag at checkout</h2>
+<p>A rule inside Shopify's checkout can look at the logged-in customer's tags and refuse the order if they aren't a member yet. It holds whichever way the order arrives: your theme, a cart link, express checkout or the Shop app. At the public time, the rule steps aside for everyone.</p>
+
+<h2>Members early access with LimitKit</h2>
+<p>I built LimitKit for the member releases at my own whisky store. You tell it which customer tags count as members, then give a drop a members time and an everyone time, or make it members only. Non-members see when it opens to them, and guests are asked to log in at checkout.</p>
+<p>Members early access starts on Starter ($19 a month, with a 14-day free trial), with one set of member tags. On Pro each release can have its own tags. <a href="https://apps.shopify.com/dropkit?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign=guide-members-early-access-shopify-body">LimitKit on the Shopify App Store</a> · <a href="../members-early-access.html">How LimitKit's early access works</a></p>
+
+<h2>Tips</h2>
+<ul>
+<li>Email members the exact time, with the time zone, and remind them to log in before it starts.</li>
+<li>Test with two accounts, one tagged and one not, before you announce.</li>
+<li>Give the early window long enough for members in other time zones: an hour is common, a day is generous.</li>
+<li>Tell non-members how to join. Early access is one of the best reasons to sign up.</li>
+</ul>
+
+  <h2>Questions</h2>
+<div class="faq">
+<details><summary>Can Shopify restrict products to certain customers?</summary><p>Not for retail customers out of the box. A theme can hide pages from customers without a tag, and B2B catalogs can limit what company buyers see. To stop non-members actually buying, the check needs to be in checkout, which an app can add.</p></details>
+<details><summary>Do members need to log in?</summary><p>Yes. A customer can only be matched to their tag once they're logged in. Guests can't be recognised as members.</p></details>
+<details><summary>Where do customer tags come from?</summary><p>From membership, subscription or loyalty apps, from Shopify Flow, or added by hand or by CSV import in Shopify's customer list.</p></details>
+<details><summary>Can I give early access to newsletter subscribers?</summary><p>Yes, if they have customer accounts with a tag. Shopify can tag customers who sign up through some forms, or you can tag your subscriber list by import or with Flow.</p></details>
+</div>
+  <p class="author">Written by John Jarvis. I run a whisky store on Shopify and built LimitKit, a Shopify app for purchase limits and product drops, so I'm not neutral, but I've tried to be fair about the free options. Questions or corrections: <a href="mailto:support@limitkit.com">support@limitkit.com</a></p>
+</article>
+
+<section class="related" aria-labelledby="more">
+  <h2 id="more">More guides</h2>
+  <ul class="guide-list">
+<li><a href="limit-quantity-per-customer-shopify.html"><h3>How to limit quantity per customer on Shopify</h3><p>Four ways to cap how many one customer can buy, and what each one misses.</p></a></li>
+<li><a href="stop-resellers-shopify.html"><h3>How to stop resellers buying up limited stock on Shopify</h3><p>Six practical steps so each person gets a fair share of a limited release.</p></a></li>
+<li><a href="launch-product-at-set-time-shopify.html"><h3>How to launch a product at a set time on Shopify</h3><p>Scheduled publishing, the sold-out trick, Launchpad, or a live page locked until opening.</p></a></li>
+<li><a href="limited-release-checklist-shopify.html"><h3>Limited release checklist for Shopify stores</h3><p>What to check two weeks out, the day before, at opening and after.</p></a></li>
+  </ul>
+</section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">LimitKit</a>
+  <nav class="guides" aria-label="Guides"><a href="./">Guides</a><a href="../limit-per-customer.html">Limit per customer</a><a href="../product-drops.html">Product drops</a><a href="../members-early-access.html">Members early access</a></nav>
+  <span>© 2026 LimitKit · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# LimitKit
+
+> LimitKit is a Shopify app for stores that sell limited releases. It enforces purchase limits (per order, per customer across orders, per household by delivery address), runs timed product drops with a countdown, gives members early access by customer tag, and collects a waitlist. Rules are checked inside Shopify's own cart and checkout using cart and checkout validation (Shopify Functions), so cart links, scripts and express checkout (Shop Pay, Apple Pay, Google Pay, the Shop app) can't get around them. Listed on the Shopify App Store as LimitKit: https://apps.shopify.com/dropkit
+
+Built by John Jarvis, who runs a whisky store on Shopify. Plans: Free (per-order limits, up to 2 active drops, product page block and countdown, storefront styles), Starter $19 USD a month (per-customer and per-household limits, members early access, waitlist, up to 15 active drops), Pro $39 USD a month (unlimited drops, limits over periods and across products, waitlist emails, full drop results). Paid plans have a 14-day free trial and are billed through Shopify.
+
+Limits worth knowing: per-customer limits need shoppers to log in; per-household limits stop the common case (same address, new email) but not typos or a friend's address; LimitKit doesn't detect bots, it caps what each order, customer or household can get.
+
+## Guides
+- [How to limit quantity per customer on Shopify](https://limitkit.com/guides/limit-quantity-per-customer-shopify.html): theme maximums, cancelling by hand, B2B quantity rules and checkout rules compared
+- [How to stop resellers buying up limited stock on Shopify](https://limitkit.com/guides/stop-resellers-shopify.html): six practical steps
+- [How to launch a product at a set time on Shopify](https://limitkit.com/guides/launch-product-at-set-time-shopify.html): scheduled publishing, the sold-out trick, Launchpad, or a live page locked until opening
+- [How to give members early access on Shopify](https://limitkit.com/guides/members-early-access-shopify.html): customer tags, logins and checking the tag at checkout
+- [Limited release checklist for Shopify stores](https://limitkit.com/guides/limited-release-checklist-shopify.html): two weeks out, the day before, at opening and after
+
+## Product pages
+- [Limit quantity per customer](https://limitkit.com/limit-per-customer.html)
+- [Product drops](https://limitkit.com/product-drops.html)
+- [Members early access](https://limitkit.com/members-early-access.html)
+- [Support and FAQ](https://limitkit.com/support.html)
+- [Privacy](https://limitkit.com/privacy.html)
+
+Contact: support@limitkit.com

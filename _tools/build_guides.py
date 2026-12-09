@@ -381,6 +381,85 @@ GUIDES.append(dict(
     ],
 ))
 
+# ---------------------------------------------------------------- 6
+s = "one-per-household-limit-shopify"
+GUIDES.append(dict(
+    slug=s,
+    date="2026-12-10",
+    title="How to set a one per household limit on Shopify",
+    nav="One per household",
+    desc="Shopify has no built-in one per household limit. Three ways stores enforce it: cancelling by hand, requiring accounts, or checking the delivery address in checkout.",
+    summary="Three ways to hold a limit to one per delivery address, and what each one misses.",
+    minutes=5,
+    answer="Shopify has no setting for one per household. A per-customer limit counts by account, so a second email address gets a second go. To hold a limit to a household, something has to compare delivery addresses: you, by checking orders before you ship and cancelling the extras, or a rule inside Shopify's checkout, from an app, that refuses a second order to the same address before it's paid for.",
+    body=f'''
+<h2>Why "one per customer" isn't one per household</h2>
+<p>To Shopify, a customer is an email address or an account. One person with two email addresses is two customers, and a guest checkout is nobody in particular. So a limit that counts by customer stops the honest repeat order and not much else.</p>
+<p>The delivery address is harder to change. Whoever places the order, the parcel still has to arrive somewhere, which is why stores selling limited releases write "one per household" rather than "one per customer".</p>
+
+<h2>Option 1: say it, then cancel by hand</h2>
+<p>Put the limit on the product page and in your terms of sale: "Limit 1 per household. Orders over the limit will be cancelled and refunded." After the release, before you ship anything:</p>
+<ol>
+<li>In <strong>Orders</strong>, filter to the product, or export the release's orders to a CSV.</li>
+<li>Sort by shipping address, then by surname.</li>
+<li>Look for the same address under different names or emails, and for near-misses such as "Unit 2/14" and "2/14".</li>
+<li>Cancel and refund the later orders, with a short, polite note that points to the limit.</li>
+</ol>
+<p><strong>What it misses:</strong> a careful check catches most of it, but it's slow, and it happens after the stock has sold. Every order you cancel is a bottle or a box that a waiting customer could have bought at launch, and you now have to put it back on sale. Refunding someone is also a worse experience than telling them at checkout.</p>
+
+<h2>Option 2: require an account and limit per customer</h2>
+<p>Asking shoppers to log in, with a per-customer limit checked in checkout, stops repeat orders from the same account. See <a href="limit-quantity-per-customer-shopify.html">how to limit quantity per customer</a>.</p>
+<p><strong>What it misses:</strong> the household. A partner's account, or a second account with another email, counts as a new customer. It narrows the gap without closing it.</p>
+
+<h2>Option 3: check the delivery address in checkout</h2>
+<p>Shopify lets apps add their own checks to its cart and checkout (cart and checkout validation, part of Shopify Functions). A household rule looks at the delivery address the shopper has entered and at what has already been ordered to that address. If the address has had its share, checkout says so and won't take payment.</p>
+<p>Because it works from the address, it covers guests as well as logged-in customers, and nobody needs an account. Apps from the Shopify App Store can do this on every Shopify plan; building your own validation in a custom app needs Shopify Plus.</p>
+
+{table("Per-customer limit", "Per-household limit", [
+    ("The same account orders again", yes(), yes()),
+    ("A new email, same delivery address", no(), yes()),
+    ("A guest order to the same address", no(), yes()),
+    ("A partner's account at the same address", no(), yes()),
+    ("A friend's or work address", no(), no()),
+    ("Shoppers need to log in", "Yes", "No"),
+])}
+
+<h2>What no household limit can do</h2>
+<ul>
+<li><strong>A different address is a different household.</strong> A friend's place, a workplace or a parcel locker all count as somewhere new.</li>
+<li><strong>Addresses can be written many ways.</strong> A made-up unit number or a deliberate misspelling may not match. Checking orders before you ship still catches these.</li>
+<li><strong>Shared addresses are one household.</strong> Flatmates, a student residence or an office at one street address share the limit. Decide how you'll handle the email from the second flatmate before it arrives.</li>
+<li><strong>Pickup orders have no delivery address.</strong> If you offer local pickup on a limited release, check those orders yourself.</li>
+<li><strong>Gifts.</strong> Someone buying one for themselves and one sent to a relative is two addresses, and most stores are happy with that.</li>
+</ul>
+<p>A household limit stops the common case, which is the same person coming back with another email. It isn't a guarantee, so keep the line in your terms that lets you cancel.</p>
+
+<h2>One per household with LimitKit</h2>
+<p>I built LimitKit for the limited releases at my own whisky store, where "one bottle per household" is the usual rule.</p>
+<ol>
+<li>Install LimitKit from the Shopify App Store and open <strong>Limits</strong>.</li>
+<li>Add a limit, pick the products, and set how many per household. You can set a per-order or per-customer number on the same limit.</li>
+<li>Turn it on. Checkout compares the delivery address with earlier orders of those products and refuses the cart if the household is over, with a message in your own words.</li>
+</ol>
+<p>LimitKit keeps only a one-way fingerprint of each address, not the address itself. Orders for local pickup aren't counted by household. Per-household limits start on Starter ($19 a month, with a 14-day free trial); per-order limits are on the free plan. <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../limit-per-customer.html">How LimitKit's limits work</a></p>
+
+<h2>Wording that saves arguments</h2>
+<ul>
+<li><strong>On the product page:</strong> "Limit 1 per household, so more people get a chance."</li>
+<li><strong>In your terms:</strong> "Limits apply per delivery address. We may cancel and refund orders over the limit."</li>
+<li><strong>In the checkout message:</strong> say what happened and what they can do, such as "This release is limited to 1 per household, and an order has already gone to this address."</li>
+</ul>
+<p>For the rest of launch day, see the <a href="limited-release-checklist-shopify.html">limited release checklist</a> and <a href="stop-resellers-shopify.html">how to stop resellers buying up limited stock</a>.</p>
+''',
+    faq=[
+        ("Does Shopify have a one per household setting?", "No. Shopify's built-in add-to-cart limit caps each item per cart, with one number for the whole store. It doesn't look at delivery addresses or past orders. A household limit comes from checking orders by hand or from an app that adds a rule to checkout."),
+        ("Does a household limit work for guest checkout?", "Yes. It works from the delivery address, so the shopper doesn't need an account. That's the main difference from a per-customer limit, which needs a login."),
+        ("What about flats, offices and student housing?", "Everyone at the same street address and unit shares the limit. Separate unit numbers are separate addresses. For buildings where many people share one address, expect the odd email and decide in advance whether you'll make exceptions by hand."),
+        ("Can someone get around a household limit?", "Yes, by sending the order to a different address or writing the address differently. It stops the common case of the same person returning with a new email. Keep a line in your terms that lets you cancel orders over the limit, and look over orders before you ship."),
+        ("Should I use per customer or per household?", "Per household, if the release is scarce and you're happy for guests to buy. Per customer, if your shoppers already have accounts and you only need to stop repeat orders. Many stores set both on the same release."),
+    ],
+))
+
 
 # ---------------------------------------------------------------- page shell
 

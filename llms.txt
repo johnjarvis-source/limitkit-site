@@ -12,6 +12,7 @@ Limits worth knowing: per-customer limits need shoppers to log in; per-household
 - [How to launch a product at a set time on Shopify](https://limitkit.com/guides/launch-product-at-set-time-shopify.html): scheduled publishing, the sold-out trick, Launchpad, or a live page locked until opening
 - [How to give members early access on Shopify](https://limitkit.com/guides/members-early-access-shopify.html): customer tags, logins and checking the tag at checkout
 - [Limited release checklist for Shopify stores](https://limitkit.com/guides/limited-release-checklist-shopify.html): two weeks out, the day before, at opening and after
+- [How to set a one per household limit on Shopify](https://limitkit.com/guides/one-per-household-limit-shopify.html): cancelling by hand, requiring accounts, or checking the delivery address in checkout, and what no household limit can do
 
 ## Product pages
 - [Limit quantity per customer](https://limitkit.com/limit-per-customer.html)

@@ -461,6 +461,80 @@ GUIDES.append(dict(
 ))
 
 
+# ---------------------------------------------------------------- 7
+s = "test-purchase-limit-shopify"
+GUIDES.append(dict(
+    slug=s,
+    date="2026-12-17",
+    title="How to test a purchase limit on Shopify before it goes live",
+    nav="Test a limit",
+    desc="Test a Shopify purchase limit the way a determined shopper would: a hidden test product, then the quantity box, the cart, a cart link and a second order.",
+    summary="A hidden test product and six checks to run before a limit meets real customers.",
+    minutes=5,
+    answer="Put the limit on a hidden test product first, then try to break it the way a keen shopper would: the quantity box, the cart page, a cart link that skips the product page, the Buy it now button and, for a per-customer limit, a second order. If more than the limit reaches the payment step in any of them, the limit is only a hint. Then read the message shoppers get, because a limit that works but explains itself badly still loses the sale.",
+    body=f'''
+<h2>Why test at all</h2>
+<p>A limit that fails does it quietly. You find out after the release, when one customer has six of something you meant to spread across six people. And a limit that's stricter than you meant turns away shoppers you wanted. Fifteen minutes on a test product finds both before launch day.</p>
+
+<h2>Step 1: make a test product nobody will find</h2>
+<ol>
+<li>In <strong>Products</strong>, add a product called something like "Test product, do not buy", with a low price and a few units of tracked stock.</li>
+<li>Set its status to <strong>Unlisted</strong>. An unlisted product stays out of your collections and search, but anyone with the link can open it and buy it. That's what you want for a test.</li>
+<li>Put your limit on it, whichever way you plan to use on the real release: Shopify's add-to-cart limit, a maximum in your theme, or an app.</li>
+</ol>
+<p>Test on a product set up like the real one. If the release will have three sizes, give the test product three variants, because some limits count each variant separately.</p>
+
+<h2>Step 2: try to get past it</h2>
+<p>Open the test product in a private browser window, so you're a stranger to your own store, and work down the list. For each one, note whether you were stopped, where, and what the message said.</p>
+<ol>
+<li><strong>The quantity box.</strong> Ask for one more than the limit on the product page.</li>
+<li><strong>Add twice.</strong> Add the allowed number, go back to the product and add it again. Then try raising the quantity on the cart page.</li>
+<li><strong>Across variants.</strong> If the limit is meant to cover the whole product, add the allowed number of one size and then another size.</li>
+<li><strong>A cart link.</strong> Shopify builds a cart from a link such as <code>/cart/41234567:5</code>, where the first number is the variant ID and the second is the quantity. It never loads your product page, so anything that lives only in the theme is skipped. To find the variant ID, add <code>.js</code> to the end of the product page address and look for the <code>id</code> under <code>variants</code>.</li>
+<li><strong>Buy it now and the express buttons.</strong> These go straight to checkout without stopping at your cart page. Go as far as the payment step and check the quantity there. You don't need to pay.</li>
+<li><strong>A second order.</strong> For a per-customer or per-household limit, place one order, then come back and try again: logged in as the same customer, as a guest with a different email, and to the same delivery address. To place test orders without real money, use Shopify Payments test mode, or a 100% discount code on the test product. Real cards don't work while test mode is on, so turn it off straight after.</li>
+</ol>
+
+<h2>Step 3: read the results</h2>
+<ul>
+<li><strong>Stopped in tests 1 and 2 only.</strong> The limit lives in your theme. It guides honest shoppers and stops nobody who has seen a cart link.</li>
+<li><strong>Stopped in tests 1 to 5, but the second order went through.</strong> You have a per-order limit. That's fine if it's what you meant. It doesn't stop someone ordering again ten minutes later.</li>
+<li><strong>Stopped everywhere, but the message is vague.</strong> Something like "Some items are no longer available" sends shoppers to your inbox. Change the wording so it says what the limit is and what they can do.</li>
+<li><strong>Stopped when it shouldn't be.</strong> Try an ordinary order under the limit, too. A rule that turns away an honest first order costs you more than the one it was meant to catch.</li>
+</ul>
+
+<h2>Step 4: check what shoppers see before they hit the limit</h2>
+<p>The best outcome is that nobody is surprised. Look at the test product page as a shopper: does it say "Limit 2 per customer" near the price or the button? If the only place the limit shows up is an error at checkout, add a line to the product description. See <a href="limit-quantity-per-customer-shopify.html">how to limit quantity per customer</a> for the ways a limit can be set, and what each one covers.</p>
+
+<h2>Clean up</h2>
+<ul>
+<li>Cancel and refund any test orders, and restock them, so your reports stay honest.</li>
+<li>Turn off test mode or delete the 100% discount code.</li>
+<li>Delete the test product or set it to Draft.</li>
+<li>Delete test customers you made, so they don't end up on a mailing list.</li>
+</ul>
+
+<h2>Testing a limit with LimitKit</h2>
+<p>I built LimitKit for the limited releases at my own whisky store. A limit in LimitKit works at checkout as soon as you save it, so there's a safe way to try one first.</p>
+<ol>
+<li>Install LimitKit from the Shopify App Store and open <strong>Limits</strong>.</li>
+<li>Choose <strong>Try on a test product</strong>. LimitKit makes a hidden (unlisted) test product with a limit of 1 per order. Your real products and limits aren't touched.</li>
+<li>Open the test product's link and try to add two. The page shows the limit, and the cart refuses the second one with a message.</li>
+<li>When you're done, delete the test limit. The test product is deleted with it.</li>
+</ol>
+<p>The test works on every plan. Per-order limits are on the free plan; per-customer and per-household limits start on Starter ($19 a month, with a 14-day free trial), and are worth running through step 2 on a test product of your own before a release. <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../limit-per-customer.html">How LimitKit's limits work</a></p>
+<p>For the rest of launch day, see the <a href="limited-release-checklist-shopify.html">limited release checklist</a> and <a href="one-per-household-limit-shopify.html">how to set a one per household limit</a>.</p>
+''',
+    faq=[
+        ("How do I test a purchase limit without customers seeing it?", "Put the limit on a test product with the Unlisted status. It stays out of collections and search, and only people with its link can open it. Delete it, or set it to Draft, when you've finished."),
+        ("What is a Shopify cart link, and why test with one?", "A cart link (also called a cart permalink) is an address such as /cart/41234567:5 that builds a cart with a chosen variant and quantity. It never loads the product page, so a limit that lives only in the theme doesn't apply. It's the quickest way to tell a real limit from a hint."),
+        ("Do I have to place a real order to test a limit?", "Not for a per-order limit: getting to the payment step is enough to see whether the quantity was allowed. For a per-customer or per-household limit you need one finished order to count against, so use Shopify Payments test mode or a 100% discount code, then cancel the order."),
+        ("My limit works on the product page but not with a cart link. Why?", "The limit is in your theme, which only controls the pages it draws. To hold everywhere, the rule has to be checked by Shopify itself, in the cart and checkout, which is what Shopify's add-to-cart limit and checkout validation apps do."),
+        ("How often should I retest?", "Before each big release, and after changing your theme or adding an app that touches the cart. It takes a few minutes once the test product exists."),
+    ],
+))
+
+
 # ---------------------------------------------------------------- page shell
 
 def head(title, desc, canonical, campaign, ld):

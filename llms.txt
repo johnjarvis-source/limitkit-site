@@ -13,6 +13,7 @@ Limits worth knowing: per-customer limits need shoppers to log in; per-household
 - [How to give members early access on Shopify](https://limitkit.com/guides/members-early-access-shopify.html): customer tags, logins and checking the tag at checkout
 - [Limited release checklist for Shopify stores](https://limitkit.com/guides/limited-release-checklist-shopify.html): two weeks out, the day before, at opening and after
 - [How to set a one per household limit on Shopify](https://limitkit.com/guides/one-per-household-limit-shopify.html): cancelling by hand, requiring accounts, or checking the delivery address in checkout, and what no household limit can do
+- [How to test a purchase limit on Shopify before it goes live](https://limitkit.com/guides/test-purchase-limit-shopify.html): a hidden test product, six ways to try to get past the limit, and how to read the results
 
 ## Product pages
 - [Limit quantity per customer](https://limitkit.com/limit-per-customer.html)

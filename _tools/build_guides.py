@@ -559,7 +559,7 @@ def head(title, desc, canonical, campaign, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="announce" role="note"><div class="wrap"><strong>Founding stores: LimitKit free for 6 months, then 50% off for as long as you stay subscribed.</strong> <span>Only the first 20 stores.</span> <a href="{APP}?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign={campaign}-announce">Install to claim it</a></div></div>
+<div class="announce" role="note"><div class="wrap"><strong>Founding stores: every Pro feature free, for good.</strong> <span>Only the first 20 stores.</span> <a href="{APP}?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign={campaign}-announce">Install to claim it</a></div></div>
 <header class="site"><div class="wrap">
   <a class="brand" href="../"><img src="../mark.svg" alt="" width="30" height="30">LimitKit</a>
   <div class="head-right"><nav class="site" aria-label="Main"><a href="../#checkout">Why checkout</a><a href="../#features">Features</a><a href="../#plans">Plans</a><a href="./" aria-current="page">Guides</a><a href="../support.html">Support</a></nav><a class="btn primary small" href="{APP}?utm_source=limitkit.com&amp;utm_medium=website&amp;utm_campaign={campaign}-header">Install free</a></div>

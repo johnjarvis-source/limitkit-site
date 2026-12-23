@@ -535,6 +535,73 @@ GUIDES.append(dict(
 ))
 
 
+# ---------------------------------------------------------------- 8
+s = "limit-discount-code-one-per-customer-shopify"
+GUIDES.append(dict(
+    slug=s,
+    date="2026-12-24",
+    title="How to limit a discount code to one use per customer on Shopify",
+    nav="One use per discount code",
+    desc="Shopify can limit a discount code to one use per customer, but it only knows the email or phone. What the setting misses, and how to make a welcome code hard to reuse.",
+    summary="What Shopify's one-per-customer tick box covers, how people get around it, and the free fixes to try first.",
+    minutes=5,
+    answer="Open the discount code in Shopify and, under Maximum discount uses, tick the one use per customer option. Shopify recognises the customer by email address or phone number, so the same person can use the code again with a new email. You can't close that gap completely with Shopify's own settings, but sending the code by email, restricting who is eligible and setting a minimum spend remove most of the reason to try.",
+    body=f'''
+<h2>Set the limit in Shopify</h2>
+<ol>
+<li>In your Shopify admin, open <strong>Discounts</strong> and create a discount code, or open one you already have.</li>
+<li>Find <strong>Maximum discount uses</strong> and tick the option that limits it to one use per customer.</li>
+<li>If the offer should also run out, tick <strong>Limit number of times this discount can be used in total</strong> and enter a number. The two work together: 200 uses in total, one each.</li>
+<li>Save, then test it. Place an order with the code and try the same code again with the same email.</li>
+</ol>
+<p>This is a setting for discount codes. Shopify's instructions for automatic discounts don't include a limit on uses, so if one use each matters, use a code.</p>
+
+<h2>What the setting misses</h2>
+<ul>
+<li><strong>A new email address.</strong> Shopify tracks the email or phone number used at checkout. A different email with no matching phone number looks like a different customer.</li>
+<li><strong>A code you delete and make again.</strong> Uses are counted for that one discount. Make a duplicate, and everyone who used the first can use the second. Renaming a code, or turning it off and on, keeps its history, so edit the code you have.</li>
+<li><strong>People who have bought before.</strong> One use per customer isn't the same as first order only. A regular who never used your welcome code can still use it.</li>
+<li><strong>How many they buy.</strong> The limit counts uses of the code, not items. One customer can put ten in the cart and use the code once.</li>
+</ul>
+
+<h2>Fix 1: keep a welcome code for first orders</h2>
+<p>Under the discount's customer eligibility, choose customer segments instead of all customers, and pick a segment of people who haven't ordered. In <strong>Customers</strong>, create a segment with this filter:</p>
+<p><code>email_subscription_status = 'SUBSCRIBED' AND number_of_orders = 0</code></p>
+<p>There's a catch. Someone who has never given you their details has no customer profile yet, so they aren't in any segment, and the code won't work on their first visit. This suits a code you email to people after they sign up. It doesn't suit a code printed on a flyer. If your signup form comes from a separate app, check that it adds people to your Shopify customer list.</p>
+
+<h2>Fix 2: make the code harder to collect</h2>
+<ul>
+<li><strong>Email the code instead of showing it on screen.</strong> If the popup reveals the code straight away, any made-up address will do. If it's emailed, they need an inbox they can open.</li>
+<li><strong>Ask people to confirm their address first.</strong> Double opt-in adds one more step for someone collecting codes, and keeps mistyped addresses off your list. You'll lose a few real signups too.</li>
+<li><strong>Give each person their own code.</strong> Many email apps can create a single-use code for each subscriber. It can't be shared or posted on a coupon site, though a second email address still earns a second code.</li>
+</ul>
+
+<h2>Fix 3: make it less worth the trouble</h2>
+<ul>
+<li><strong>Set a minimum spend.</strong> Splitting one order into three small ones stops paying off. Shopify counts product prices only, not shipping or tax.</li>
+<li><strong>Change the offer.</strong> Free shipping on a first order is worth less to someone placing five orders than a percentage off each one.</li>
+<li><strong>Leave scarce products out.</strong> Apply the code to the collections you want to promote, and keep limited releases off that list. They'll sell without a discount.</li>
+</ul>
+
+<h2>Check how big the problem is first</h2>
+<p>Before you add anything strict, look at the orders that used the code and count how many went to an address you'd already shipped to. If it's two or three in a hundred, a stricter rule may cost you more in annoyed first-time buyers than it saves. Couples, flatmates and offices share addresses honestly.</p>
+<p>If the number is high, there are apps on the Shopify App Store that compare a shopper's name, address and phone with past orders when a code is used. Ask how they treat two people at one address before you pick one.</p>
+
+<h2>If the real problem is the product, limit the product</h2>
+<p>Sometimes the code isn't what needs limiting. If you're selling one item at a very low price to bring people in, or a release that people buy to resell, what matters is how many each person takes home. That's a purchase limit, not a discount limit.</p>
+<p>I built LimitKit for that job at my own whisky store. To be clear about what it does: it doesn't count or block discount codes. It limits how many of a product each order, customer or household can buy, and Shopify checks that in the cart and at checkout, whatever code is used. A per-household limit goes by the delivery address, so a new email doesn't reset it. Per-order limits are on the free plan; per-customer and per-household limits start on Starter ($19 a month, with a 14-day free trial). <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../limit-per-customer.html">How LimitKit's limits work</a></p>
+<p>For the ways to set a product limit, including the free ones, see <a href="limit-quantity-per-customer-shopify.html">how to limit quantity per customer</a> and <a href="one-per-household-limit-shopify.html">how to set a one per household limit</a>.</p>
+''',
+    faq=[
+        ("How does Shopify know a customer has already used a discount code?", "By the email address or phone number they use at checkout. It doesn't compare names or delivery addresses, so a new email with no matching phone number counts as a new customer."),
+        ("Why can a customer use my one-per-customer code twice?", "Usually because they used a different email address. The other common cause is a code that was deleted and made again: the new one starts with no history, so past users can use it once more."),
+        ("Can I limit an automatic discount to one use per customer?", "Shopify's instructions only show usage limits for discount codes, not automatic discounts. If you need one use each, use a code."),
+        ("How do I make a discount code for first-time customers only?", "Set the code's customer eligibility to a segment with number_of_orders = 0. It works for people who already have a customer profile, such as newsletter subscribers. Someone brand new to your store isn't in a segment until they have a profile."),
+        ("Can I limit how many items someone buys with a discount code?", "The one use per customer setting doesn't do that. It counts uses of the code, not items. To cap the number of items, set a purchase limit on the product."),
+    ],
+))
+
+
 # ---------------------------------------------------------------- page shell
 
 def head(title, desc, canonical, campaign, ld):

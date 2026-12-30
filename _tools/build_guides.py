@@ -602,6 +602,88 @@ GUIDES.append(dict(
 ))
 
 
+# ---------------------------------------------------------------- 9
+s = "limit-free-samples-one-per-customer-shopify"
+GUIDES.append(dict(
+    slug=s,
+    date="2026-12-31",
+    title="How to limit free samples to one per customer on Shopify",
+    nav="Limit free samples",
+    desc="Offer free samples on Shopify without one person emptying the shelf: charge postage, tie the sample to an order or a code, or cap it per order, customer or household.",
+    summary="Five ways to offer samples, from free and simple to checked at checkout, and what each one lets through.",
+    minutes=5,
+    answer="Shopify has no setting that gives each customer one free sample. The free ways to get close are to charge postage on a sample product, give the sample with a purchase through a Buy X get Y discount, or hand out a code that works once per customer. Each has a gap: mostly that a new email address looks like a new customer. To cap samples per customer or per delivery address across orders, the rule has to be checked in Shopify's checkout, which takes an app.",
+    body=f'''
+<h2>Decide what the limit is first</h2>
+<p>"One free sample each" can mean different things, and they need different tools:</p>
+<ul>
+<li><strong>One of each sample per order.</strong> Nobody can add ten of the same sachet to one cart.</li>
+<li><strong>A few samples in total per order.</strong> Any three from the range, not three of everything.</li>
+<li><strong>One sample order per person, ever.</strong> The same shopper can't come back next week for more.</li>
+<li><strong>One per address.</strong> A new email doesn't earn a second parcel.</li>
+</ul>
+<p>Write the rule on the sample page in plain words before you build anything. Most shoppers follow a limit they can see.</p>
+
+<h2>Option 1: a sample product, with postage charged</h2>
+<p>Make each sample a product with a price of 0 and tracked stock, and leave your normal shipping rates on. A shopper who pays a few dollars for postage is far less likely to order samples they don't want, and the cost of sending them is covered.</p>
+<ul>
+<li><strong>What it covers:</strong> casual over-ordering. Tracked stock also stops you promising samples you don't have.</li>
+<li><strong>What it misses:</strong> the quantity. Nothing here stops ten in one cart, or a second order tomorrow. And if you have a free shipping rate with no minimum, the whole order is free.</li>
+</ul>
+<p>Shopify's add-to-cart limit can cap how many of each item goes in a cart, but it's one number for the whole store, so a cap of 1 for samples is a cap of 1 for everything else you sell.</p>
+
+<h2>Option 2: a free sample with a purchase</h2>
+<p>If samples are meant to go out with orders, Shopify's Buy X get Y discount does it without an app.</p>
+<ol>
+<li>In <strong>Discounts</strong>, create a <strong>Buy X get Y</strong> discount.</li>
+<li>Under what the customer buys, set a minimum quantity or a minimum spend, and choose the products or collections that count.</li>
+<li>Under what the customer gets, choose the sample products, a quantity of 1, and <strong>Free</strong>.</li>
+<li>Tick the option that sets a maximum number of uses per order and enter 1, so a bigger cart doesn't earn a pile of samples.</li>
+</ol>
+<ul>
+<li><strong>What it covers:</strong> samples only go to paying customers, one per order.</li>
+<li><strong>What it misses:</strong> the shopper has to add the sample to the cart themselves; Shopify takes the price off but doesn't add the item. Say so on the cart page or the product page. Give the sample a real price, too: the discount makes one free, and anyone who wants more pays for them.</li>
+</ul>
+
+<h2>Option 3: a code that works once</h2>
+<p>Give the sample product a real price, then create a discount code for 100% off that product and tick the option that limits it to one use per customer. Send the code by email to people who sign up.</p>
+<ul>
+<li><strong>What it covers:</strong> one free sample per email address, and you choose who gets the code.</li>
+<li><strong>What it misses:</strong> Shopify recognises a customer by email or phone number, so a new email is a new customer. The code counts uses, not items, so put three samples in a cart and try the code before you send it out. See <a href="limit-discount-code-one-per-customer-shopify.html">how to limit a discount code to one use per customer</a> for the gaps and the fixes.</li>
+</ul>
+
+<h2>Option 4: check the orders by hand</h2>
+<p>For a small store this is a fair answer. Before you pack sample orders, sort them by delivery address and cancel the repeats. Put a line in your sample terms saying one per household and that extra orders will be cancelled. It costs you time on every batch, and the shopper finds out after they've ordered, not before.</p>
+
+<h2>Option 5: a limit checked at checkout</h2>
+<p>Apps on the Shopify App Store can add a rule to the cart and checkout that Shopify itself enforces. That's the only kind of limit that also holds for cart links and the express payment buttons, which never load your product page. For samples, look for three things:</p>
+<ul>
+<li><strong>Counting past orders</strong>, so "one each" means one in total and not one per cart. Counting by customer needs shoppers to log in.</li>
+<li><strong>Counting by delivery address</strong>, which works for guests and isn't reset by a new email.</li>
+<li><strong>One limit shared across several products</strong>, for "any three samples from the range".</li>
+</ul>
+<p>Test whichever you choose on a hidden product first. See <a href="test-purchase-limit-shopify.html">how to test a purchase limit before it goes live</a>.</p>
+
+<h2>Doing it with LimitKit</h2>
+<p>I built LimitKit for the limited releases at my own whisky store, and the same limits suit samples.</p>
+<ul>
+<li><strong>One of each sample per order</strong> is a per-order limit, which is on the free plan.</li>
+<li><strong>One per customer or one per household, across all their orders,</strong> starts on Starter ($19 a month, with a 14-day free trial). Per-customer limits ask shoppers to log in. Per-household limits go by the delivery address, so they work for guests; orders collected in store have no delivery address and aren't counted by a household limit.</li>
+<li><strong>A limit shared across your sample range</strong> (any three in total), or one that resets each month, is on Pro ($39 a month).</li>
+</ul>
+<p>LimitKit doesn't make a product free or add it to the cart. It only caps how many each order, customer or household can buy, and Shopify checks that in the cart and at checkout. Pair it with a price of 0 or one of the discounts above. <a href="{app(s, "body")}">LimitKit on the Shopify App Store</a> · <a href="../limit-per-customer.html">How LimitKit's limits work</a></p>
+<p>Related: <a href="one-per-household-limit-shopify.html">how to set a one per household limit</a> and <a href="limit-quantity-per-customer-shopify.html">how to limit quantity per customer</a>.</p>
+''',
+    faq=[
+        ("Can Shopify limit free samples to one per customer without an app?", "Not directly. You can get close with a discount code that works once per customer, or by giving the sample with a purchase through a Buy X get Y discount limited to one use per order. Neither counts what a person has had across several orders under different email addresses."),
+        ("Should I charge shipping on free samples?", "Usually, yes. Postage covers your cost and is the simplest way to put off people who order samples they don't want. If the sample goes out with a paid order, it travels with that order anyway."),
+        ("Does a Buy X get Y discount add the free sample to the cart?", "No. The shopper adds the sample themselves and Shopify takes the price off once the cart qualifies. Tell shoppers to add it, on the product page or in the cart."),
+        ("How do I stop the same person ordering samples again with a new email?", "Count by delivery address instead of by email. You can do that by hand before packing, or with a per-household limit from a checkout validation app. Someone can still use a different address, so keep a line in your terms that lets you cancel extra orders."),
+        ("Can I let shoppers choose any three samples?", "A limit of one on each sample product doesn't do it, because that allows one of every sample. You need one limit shared across the sample products, which comes from an app."),
+    ],
+))
+
+
 # ---------------------------------------------------------------- page shell
 
 def head(title, desc, canonical, campaign, ld):

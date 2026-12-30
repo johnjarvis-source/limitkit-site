@@ -15,6 +15,7 @@ Limits worth knowing: per-customer limits need shoppers to log in; per-household
 - [How to set a one per household limit on Shopify](https://limitkit.com/guides/one-per-household-limit-shopify.html): cancelling by hand, requiring accounts, or checking the delivery address in checkout, and what no household limit can do
 - [How to test a purchase limit on Shopify before it goes live](https://limitkit.com/guides/test-purchase-limit-shopify.html): a hidden test product, six ways to try to get past the limit, and how to read the results
 - [How to limit a discount code to one use per customer on Shopify](https://limitkit.com/guides/limit-discount-code-one-per-customer-shopify.html): Shopify's one-per-customer setting, what it misses, first-order segments, and when to limit the product instead
+- [How to limit free samples to one per customer on Shopify](https://limitkit.com/guides/limit-free-samples-one-per-customer-shopify.html): postage, Buy X get Y, single-use codes, checking by hand, and limits per order, customer or household checked at checkout
 
 ## Product pages
 - [Limit quantity per customer](https://limitkit.com/limit-per-customer.html)
